@@ -72,7 +72,13 @@ El archivo `.env` contiene la dirección de la API. No debe subirse al repositor
 
 Se incluye `.env.example` como referencia para configurar el entorno.
 
+## Aplicación desplegada
+
+Frontend público: https://strea-frontend.vercel.app/
+
 ## Autor
 
-Proyecto académico – PEC 4  
+Alfredo Hurtado
+UX/UI Designer 
+Full stack Developer
 Aplicación Strea
