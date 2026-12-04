@@ -78,7 +78,7 @@ Frontend público: https://strea-frontend.vercel.app/
 
 ## Autor
 
-Alfredo Hurtado
-UX/UI Designer 
-Full stack Developer
-Aplicación Strea
+Alfredo Hurtado|
+UX/UI Designer| 
+Full stack Developer|
+Aplicación Strea|
