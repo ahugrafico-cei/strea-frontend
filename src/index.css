@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    font-family: 'Poppins', sans-serif;
+    color: #f5f5f7;
+    background: #0b0b0f;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #0b0b0f;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+button, input {
+    font: inherit;
+}
+/* Tipografía de las tarjetas */
+.tarjeta-pelicula h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.informacion-pelicula p {
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.estado {
+    font-size: 10px;
+    padding: 5px 10px;
+}
