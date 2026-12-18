@@ -9,6 +9,7 @@ function PaginaPeliculas() {
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
+    const [generoSeleccionado, setGeneroSeleccionado] = useState("Todos");
 
     useEffect(() => {
 
@@ -24,6 +25,17 @@ function PaginaPeliculas() {
             });
 
     }, []);
+
+    const peliculasFiltradas = peliculas.filter(pelicula => {
+
+        if (generoSeleccionado === "Todos") {
+            return true;
+        }
+
+        const genero = pelicula.genero || pelicula.genre || "";
+
+        return genero.toLowerCase() === generoSeleccionado.toLowerCase();
+    });
 
     if (cargando) {
         return <p>Cargando películas...</p>;
@@ -82,20 +94,29 @@ function PaginaPeliculas() {
                     </section>
 
                     <div className="filtros-genero">
-                        <button type="button" className="filtro activo">Todos</button>
-                        <button type="button" className="filtro">Ciencia ficción</button>
-                        <button type="button" className="filtro">Acción</button>
-                        <button type="button" className="filtro">Drama</button>
-                        <button type="button" className="filtro">Comedia</button>
+                        {["Todos", "Ciencia ficción", "Acción", "Drama", "Comedia"].map(genero => (
+                            <button
+                                key={genero}
+                                type="button"
+                                className={`filtro ${generoSeleccionado === genero ? "activo" : ""}`}
+                                onClick={() => setGeneroSeleccionado(genero)}
+                            >
+                                {genero}
+                            </button>
+                        ))}
                     </div>
 
                     <div className="lista-peliculas">
-                        {peliculas.map(pelicula => (
-                            <TarjetaPelicula
-                                key={pelicula._id}
-                                pelicula={pelicula}
-                            />
-                        ))}
+                        {peliculasFiltradas.length > 0 ? (
+                            peliculasFiltradas.map(pelicula => (
+                                <TarjetaPelicula
+                                    key={pelicula._id}
+                                    pelicula={pelicula}
+                                />
+                            ))
+                        ) : (
+                            <p>No hay películas de este género.</p>
+                        )}
                     </div>
                 </>
             )}
