@@ -1,11 +1,29 @@
+
 import "../App.css";
 
-function TarjetaPelicula({ pelicula }) {
+function TarjetaPelicula({ pelicula, alSeleccionar }) {
     return (
-        <article className="tarjeta-pelicula">
+        <article
+            className="tarjeta-pelicula"
+            onClick={() => alSeleccionar(pelicula)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    alSeleccionar(pelicula);
+                }
+            }}
+        >
 
             <div className="imagen-pelicula">
-                {/* Espacio reservado para la portada */}
+                {pelicula.poster ? (
+                    <img
+                        src={pelicula.poster}
+                        alt={`Portada de ${pelicula.title}`}
+                    />
+                ) : (
+                    <span>Sin portada</span>
+                )}
             </div>
 
             <h3>{pelicula.title}</h3>

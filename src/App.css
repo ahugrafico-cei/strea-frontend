@@ -1,4 +1,3 @@
-
 /* =================================
    ESTILOS GENERALES
 ================================= */
@@ -12,6 +11,20 @@
     --texto: #FFFFFF;
     --texto-secundario: #B7B7C5;
 }
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* =================================
+   PÁGINA PRINCIPAL
+================================= */
 
 .pagina-peliculas {
     max-width: 1440px;
@@ -68,8 +81,6 @@
     font-size: 32px;
     margin: 0;
 }
-
-/* Acciones del catálogo */
 
 .acciones-catalogo {
     display: flex;
@@ -152,8 +163,6 @@
     gap: 18px;
 }
 
-/* Tarjetas */
-
 .tarjeta-pelicula {
     background: var(--superficie);
     color: var(--texto);
@@ -162,13 +171,12 @@
     padding: 12px;
     text-align: left;
     transition: border-color 0.2s;
+    cursor: pointer;
 }
 
 .tarjeta-pelicula:hover {
     border-color: var(--primario);
 }
-
-/* Espacio reservado para portadas */
 
 .imagen-pelicula {
     width: 100%;
@@ -176,6 +184,22 @@
     background: var(--terciario);
     border-radius: 7px;
     margin-bottom: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen-pelicula img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.imagen-pelicula span {
+    color: var(--texto-secundario);
+    font-size: 13px;
 }
 
 .tarjeta-pelicula h3 {
@@ -211,7 +235,7 @@
 }
 
 /* =================================
-   FORMULARIO
+   BOTÓN VOLVER
 ================================= */
 
 .boton-volver {
@@ -226,6 +250,156 @@
 .boton-volver:hover {
     color: var(--secundario);
 }
+
+/* =================================
+   DETALLE DE PELÍCULA
+================================= */
+
+.pagina-detalle {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px 35px;
+    color: var(--texto);
+    overflow: hidden;
+}
+
+.detalle-pelicula {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+    background: var(--superficie);
+    border: 1px solid var(--terciario);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 15px;
+}
+
+.detalle-poster {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 2 / 3;
+    background: var(--terciario);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detalle-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.detalle-poster span {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.detalle-informacion {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 10px;
+}
+
+.detalle-estado {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #493B19;
+    color: #F5CF70;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.detalle-informacion h1 {
+    font-size: 30px;
+    margin: 0 0 15px;
+    color: var(--texto);
+}
+
+.detalle-metadatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Botones de acciones */
+
+.detalle-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: auto;
+}
+
+.boton-editar,
+.boton-eliminar {
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.boton-editar {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--primario);
+}
+
+.boton-editar:hover {
+    background: var(--primario);
+}
+
+.boton-eliminar {
+    background: transparent;
+    color: #F87171;
+    border: 1px solid #F87171;
+}
+
+.boton-eliminar:hover {
+    background: #7F1D1D;
+    color: white;
+}
+
+/* Descripción de la película */
+
+.detalle-descripcion {
+    grid-column: 1 / -1;
+    width: 100%;
+    border-top: 1px solid var(--terciario);
+    padding-top: 22px;
+    margin-top: 5px;
+}
+
+.detalle-descripcion h2 {
+    color: var(--texto);
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.detalle-descripcion p {
+    color: var(--texto-secundario);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+    white-space: pre-line;
+}
+
+/* =================================
+   FORMULARIO
+================================= */
 
 .formulario-pelicula {
     max-width: 560px;
@@ -251,7 +425,8 @@
     font-size: 14px;
 }
 
-.formulario-pelicula input {
+.formulario-pelicula input,
+.formulario-pelicula textarea {
     width: 100%;
     padding: 13px;
     background: var(--fondo);
@@ -259,9 +434,16 @@
     border-radius: 6px;
     color: var(--texto);
     outline: none;
+    font: inherit;
 }
 
-.formulario-pelicula input:focus {
+.formulario-pelicula textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.formulario-pelicula input:focus,
+.formulario-pelicula textarea:focus {
     border-color: var(--primario);
 }
 
@@ -280,6 +462,11 @@
     background: var(--secundario);
 }
 
+.formulario-pelicula button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* =================================
    DISEÑO RESPONSIVE
 ================================= */
@@ -291,7 +478,8 @@
 }
 
 @media (max-width: 700px) {
-    .pagina-peliculas {
+    .pagina-peliculas,
+    .pagina-detalle {
         padding: 25px 16px;
     }
 
@@ -312,10 +500,33 @@
     .lista-peliculas {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .detalle-pelicula {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .detalle-poster {
+        max-width: 240px;
+        margin: 0 auto;
+    }
+
+    .detalle-informacion h1 {
+        font-size: 24px;
+    }
+
+    .detalle-descripcion {
+        grid-column: 1;
+    }
 }
 
 @media (max-width: 400px) {
     .lista-peliculas {
         grid-template-columns: 1fr;
+    }
+
+    .detalle-acciones {
+        width: 100%;
+        gap: 16px;
     }
 }
