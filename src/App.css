@@ -23,6 +23,157 @@ body {
 }
 
 /* =================================
+   LOGIN
+================================= */
+
+.pagina-login {
+    min-height: 100vh;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.cabecera-login {
+    padding: 32px 55px;
+}
+
+.cabecera-login img {
+    width: 105px;
+    height: auto;
+    display: block;
+}
+
+.contenedor-login {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px 70px;
+}
+
+.tarjeta-login {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px;
+    background: #191820;
+    border: 1px solid #302D3A;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.tarjeta-login h1 {
+    font-size: 27px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: var(--texto);
+}
+
+.subtitulo-login {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    margin-bottom: 32px;
+}
+
+.campo-login {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.campo-login label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #E5E5EA;
+}
+
+.campo-login input {
+    width: 100%;
+    padding: 14px 15px;
+    background: #101016;
+    border: 1px solid #393543;
+    border-radius: 7px;
+    color: var(--texto);
+    outline: none;
+    font-size: 13px;
+}
+
+.campo-login input::placeholder {
+    color: #777583;
+}
+
+.campo-login input:focus {
+    border-color: var(--primario);
+}
+
+.contenedor-password {
+    position: relative;
+}
+
+.contenedor-password input {
+    padding-right: 65px;
+}
+
+.boton-mostrar-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--secundario);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.error-login {
+    color: #F87171;
+    font-size: 12px;
+    margin: 0 0 15px;
+}
+
+.boton-login {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    background: linear-gradient(100deg, #BA26DC, #F472B6);
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.boton-login:hover {
+    opacity: 0.88;
+}
+
+.boton-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.separador-login {
+    height: 1px;
+    background: #302D3A;
+    margin: 27px 0 22px;
+}
+
+.registro-login {
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin: 0;
+}
+
+.registro-login span {
+    color: var(--secundario);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* =================================
    PÁGINA PRINCIPAL
 ================================= */
 
@@ -49,7 +200,7 @@ body {
 .espacio-logo {
     width: 90px;
     height: 35px;
-    border: 1px dashed var(--primario);
+    border: none;
     border-radius: 6px;
     display: flex;
     align-items: center;
@@ -141,7 +292,7 @@ body {
     background: var(--terciario);
     color: var(--texto);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .filtro:hover {
@@ -151,6 +302,63 @@ body {
 .filtro.activo {
     background: var(--primario);
     border-color: var(--primario);
+}
+
+/* =================================
+   FILTROS DE ESTADOS
+================================= */
+
+.filtros-estados .filtro-estado {
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filtros-estados .filtro-todas {
+    background: #2D2D3D;
+    border-color: #2D2D3D;
+    color: #A1A1AA;
+}
+
+.filtros-estados .filtro-todas.activo {
+    background: #E5E7EB;
+    border-color: #E5E7EB;
+    color: #1B1A20;
+}
+
+.filtros-estados .filtro-vista {
+    background: #102D22;
+    border-color: #102D22;
+    color: #4F9B78;
+}
+
+.filtros-estados .filtro-vista.activo {
+    background: #164B36;
+    border-color: #164B36;
+    color: #6EE7A8;
+}
+
+.filtros-estados .filtro-pendiente {
+    background: #302812;
+    border-color: #302812;
+    color: #AA914C;
+}
+
+.filtros-estados .filtro-pendiente.activo {
+    background: #493B19;
+    border-color: #493B19;
+    color: #F5CF70;
+}
+
+.filtros-estados .filtro-por-ver {
+    background: #192743;
+    border-color: #192743;
+    color: #6E8DBB;
+}
+
+.filtros-estados .filtro-por-ver.activo {
+    background: #263B63;
+    border-color: #263B63;
+    color: #93C5FD;
 }
 
 /* =================================
@@ -214,24 +422,38 @@ body {
     margin: 7px 0;
 }
 
-/* Estados */
+/* =================================
+   ESTADOS DE LAS PELÍCULAS
+================================= */
 
-.estado {
+.estado,
+.detalle-estado {
     display: inline-block;
-    margin-top: 12px;
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 13px;
 }
 
-.estado.vista {
+.estado {
+    margin-top: 12px;
+}
+
+.estado.vista,
+.detalle-estado.vista {
     background: #164B36;
     color: #6EE7A8;
 }
 
-.estado.pendiente {
+.estado.pendiente,
+.detalle-estado.pendiente {
     background: #493B19;
     color: #F5CF70;
+}
+
+.estado.por-ver,
+.detalle-estado.por-ver {
+    background: #263B63;
+    color: #93C5FD;
 }
 
 /* =================================
@@ -310,12 +532,6 @@ body {
 }
 
 .detalle-estado {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    background: #493B19;
-    color: #F5CF70;
-    font-size: 12px;
     margin-bottom: 15px;
 }
 
@@ -334,7 +550,9 @@ body {
     margin-bottom: 30px;
 }
 
-/* Botones de acciones */
+/* =================================
+   BOTONES DE ACCIONES
+================================= */
 
 .detalle-acciones {
     display: flex;
@@ -373,7 +591,9 @@ body {
     color: white;
 }
 
-/* Descripción de la película */
+/* =================================
+   DESCRIPCIÓN DE LA PELÍCULA
+================================= */
 
 .detalle-descripcion {
     grid-column: 1 / -1;
@@ -426,7 +646,8 @@ body {
 }
 
 .formulario-pelicula input,
-.formulario-pelicula textarea {
+.formulario-pelicula textarea,
+.formulario-pelicula select {
     width: 100%;
     padding: 13px;
     background: var(--fondo);
@@ -443,8 +664,18 @@ body {
 }
 
 .formulario-pelicula input:focus,
-.formulario-pelicula textarea:focus {
+.formulario-pelicula textarea:focus,
+.formulario-pelicula select:focus {
     border-color: var(--primario);
+}
+
+.formulario-pelicula select {
+    cursor: pointer;
+}
+
+.formulario-pelicula select option {
+    background: var(--superficie);
+    color: var(--texto);
 }
 
 .formulario-pelicula button {
@@ -478,6 +709,27 @@ body {
 }
 
 @media (max-width: 700px) {
+    .pagina-login {
+        min-height: 100vh;
+    }
+
+    .cabecera-login {
+        padding: 25px 20px;
+    }
+
+    .contenedor-login {
+        min-height: calc(100vh - 85px);
+        padding: 20px 16px 40px;
+    }
+
+    .tarjeta-login {
+        padding: 30px 24px;
+    }
+
+    .tarjeta-login h1 {
+        font-size: 24px;
+    }
+
     .pagina-peliculas,
     .pagina-detalle {
         padding: 25px 16px;
@@ -528,5 +780,44 @@ body {
     .detalle-acciones {
         width: 100%;
         gap: 16px;
+    }
+}
+
+/* =================================
+   BOTÓN CERRAR SESIÓN
+================================= */
+
+.boton-cerrar-sesion {
+    margin-left: auto;
+    padding: 10px 16px;
+    background: linear-gradient(100deg, #BA26DC, #F472B6);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.boton-cerrar-sesion:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.boton-cerrar-sesion:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+    .cabecera {
+        flex-wrap: wrap;
+    }
+
+    .boton-cerrar-sesion {
+        padding: 9px 12px;
+        font-size: 12px;
     }
 }
